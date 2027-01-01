@@ -106,6 +106,12 @@ class TAPTestRunner(TextTestRunner):
 
     resultclass = TAPTestResult
 
+    def run(self, test):
+        # This runner enables streaming after its tracker has been constructed.
+        if _tracker.streaming:
+            _tracker._write_tap_version(_tracker.stream)
+        return super().run(test)
+
     def set_stream(self, streaming):
         """Set the streaming boolean option to stream TAP directly to stdout.
 

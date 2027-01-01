@@ -12,6 +12,9 @@ Releases
 Unreleased
 ----------
 
+* Emit the TAP 13 version line when streaming unittest results with the
+  optional YAML dependencies installed.
+
 * Drop support for Python 3.9 and 3.10 (they are end-of-life).
 * Add support for Python 3.14 and 3.15.
 
